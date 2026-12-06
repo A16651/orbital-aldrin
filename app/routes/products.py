@@ -5,7 +5,10 @@ from app.models.product_models import ProductSearchResponse, ProductDetail, Prod
 router = APIRouter()
 
 @router.get("/search", response_model=ProductSearchResponse)
-async def search_products(q: str = Query(..., description="Product name or barcode"), limit: int = 10):
+async def search_products(
+    q: str = Query(..., min_length=1, description="Product name or barcode"),
+    limit: int = Query(default=10, ge=1, le=100, description="Maximum number of results"),
+):
     """
     Search for products using Open Food Facts API.
     """

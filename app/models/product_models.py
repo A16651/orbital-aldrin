@@ -1,5 +1,6 @@
-from pydantic import BaseModel
-from typing import List, Optional, Any
+from typing import Any, List, Optional
+
+from pydantic import BaseModel, Field
 
 class ProductBase(BaseModel):
     product_name: str
@@ -9,7 +10,7 @@ class ProductBase(BaseModel):
 
 class ProductSearchRequest(BaseModel):
     query: str
-    limit: int = 10
+    limit: int = Field(default=10, ge=1, le=100)
 
 class ProductSearchResponse(BaseModel):
     products: List[ProductBase]
